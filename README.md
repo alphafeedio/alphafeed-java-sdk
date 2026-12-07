@@ -216,7 +216,8 @@ try {
             Arrays.asList("BUSINESS_UPDATE"),                            // reasonCodes (optional)
             Arrays.asList("EVENT_PRE_RELEASE_FORECAST"),                 // eventSignalTypes (required)
             Arrays.asList("High", "Medium"),                             // impact (optional)
-            Arrays.asList("USD")                                         // currencyCodes (optional)
+            Arrays.asList("USD"),                                        // currencyCodes (optional)
+            Arrays.asList("INFLATION_PRICES", "LABOR_MARKET")            // eventTypes (optional)
     );
 
     System.out.println("Total records: " + response.getPagination().getTotal());
@@ -226,6 +227,7 @@ try {
         System.out.println("Date: " + signal.getEventDatetime());
         System.out.println("Impact: " + signal.getImpact());
         System.out.println("Currency: " + signal.getCurrencyCode());
+        System.out.println("Event type: " + signal.getEventType());
         System.out.println("Score: " + signal.getSignalScore());
         System.out.println("Instrument: " + signal.getInstrumentName());
         System.out.println("-----------------------");

@@ -54,10 +54,10 @@ public class AlphaFeedSDK {
                                                                                List<Integer> instrumentIds, Integer limit, Integer offset, Integer minScore,
                                                                                Float minStrength, List<String> reasonCodes,
                                                                                List<String> eventSignalTypes, List<String> impact,
-                                                                               List<String> currencyCodes) throws IOException {
+                                                                               List<String> currencyCodes, List<String> eventTypes) throws IOException {
         HttpUrl.Builder urlBuilder = buildHistoricalDataUrl("/events-historical-data", dateFrom, dateTo, instrumentNames,
                 instrumentIds, limit, offset, minScore, minStrength, reasonCodes);
-        HttpUtils.addEventFilterParameters(urlBuilder, eventSignalTypes, impact, currencyCodes);
+        HttpUtils.addEventFilterParameters(urlBuilder, eventSignalTypes, impact, currencyCodes, eventTypes);
 
         Request request = HttpUtils.createAuthenticatedRequestBuilder(urlBuilder.build().toString(), apiKey)
                 .get()

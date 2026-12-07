@@ -68,7 +68,8 @@ public class HttpUtils {
     public static void addEventFilterParameters(HttpUrl.Builder urlBuilder,
                                                 List<String> eventSignalTypes,
                                                 List<String> impact,
-                                                List<String> currencyCodes) {
+                                                List<String> currencyCodes,
+                                                List<String> eventTypes) {
         if (eventSignalTypes != null && !eventSignalTypes.isEmpty()) {
             urlBuilder.addQueryParameter("event_signal_type",
                     eventSignalTypes.stream().map(String::toUpperCase).collect(Collectors.joining(",")));
@@ -80,6 +81,11 @@ public class HttpUtils {
 
         if (currencyCodes != null && !currencyCodes.isEmpty()) {
             urlBuilder.addQueryParameter("currency_code", String.join(",", currencyCodes));
+        }
+
+        if (eventTypes != null && !eventTypes.isEmpty()) {
+            urlBuilder.addQueryParameter("event_types",
+                    eventTypes.stream().map(String::toUpperCase).collect(Collectors.joining(",")));
         }
     }
     

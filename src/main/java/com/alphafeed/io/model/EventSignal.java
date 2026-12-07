@@ -29,6 +29,9 @@ public class EventSignal extends Signal {
     @SerializedName("category")
     private String category;
 
+    @SerializedName("event_type")
+    private String eventType;
+
     @SerializedName("event_site")
     private String eventSite;
 
@@ -64,6 +67,10 @@ public class EventSignal extends Signal {
         return category;
     }
 
+    public String getEventType() {
+        return eventType;
+    }
+
     public String getEventSite() {
         return eventSite;
     }
@@ -79,6 +86,7 @@ public class EventSignal extends Signal {
                 ", previousValue='" + previousValue + '\'' +
                 ", forecastValue='" + forecastValue + '\'' +
                 ", category='" + category + '\'' +
+                ", eventType='" + eventType + '\'' +
                 ", eventSite='" + eventSite + '\'' +
                 '}';
     }
